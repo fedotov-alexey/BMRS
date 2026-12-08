@@ -1,0 +1,1 @@
+A complete positive match or a sufficient supported distinction under GENERAL and the selected LOGICAL TYPE. Ignore extras only after these requirements are met.

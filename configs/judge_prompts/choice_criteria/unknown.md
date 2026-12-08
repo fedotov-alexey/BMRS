@@ -1,0 +1,1 @@
+Under the ordered GENERAL checks, no CORRECT or INCORRECT condition applies, and a meaningful class-assigned distinction or a required part remains unresolved.
