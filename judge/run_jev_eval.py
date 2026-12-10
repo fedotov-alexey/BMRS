@@ -138,7 +138,7 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('input', type=Path)
     p.add_argument('--data-dir', type=Path, default=DATA)
-    p.add_argument('--prompts-dir', type=Path, default=PROMPTS, help='v9 Markdown prompt tree including choice_criteria/*.md')
+    p.add_argument('--prompts-dir', type=Path, help='Local Markdown prompt tree. By default fetch from Hugging Face and save in configs/judge_prompts/')
     p.add_argument('--output', type=Path)
     p.add_argument('--model', default='jev-1.14.0')
     p.add_argument('--base-url', default='https://api.typesafe.ai')
@@ -153,7 +153,7 @@ def parse_args(argv=None):
     p.add_argument('--resume', action='store_true')
     p.add_argument('--overwrite', action='store_true')
     offline = p.add_mutually_exclusive_group()
-    offline.add_argument('--dry-run', action='store_true', help='Validate selected inputs and print one request; no writes/API')
+    offline.add_argument('--dry-run', action='store_true', help='Validate selected inputs and print one request without calling the grading API')
     offline.add_argument('--prepare-only', type=Path, metavar='DIRECTORY', help='Export registry, inputs, requests and hashes; no API')
     a = p.parse_args(argv)
     a.output = a.output or a.input.with_name(a.input.stem + '_jev.json')
@@ -179,7 +179,7 @@ def write_bundle(directory, source, registry, prompts, requests, hashes, args):
         atomic_write_json(directory / name, value)
     manifest = {'model': args.model, 'base_url': args.base_url,
                 'input_path': str(args.input.resolve()), 'data_dir': str(args.data_dir.resolve()),
-                'prompts_dir': str(args.prompts_dir.resolve()),
+                'prompts_dir': str((args.prompts_dir or PROMPTS).resolve()),
                 'filters': {'task': args.task, 'strategy': args.strategy},
                 'scope': 'All selected answers, including completed and outside --limit',
                 'execution': {'workers': args.workers, 'retries': args.retries,

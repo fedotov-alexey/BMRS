@@ -1,6 +1,10 @@
 """Load JSON evidence and Markdown prompts; build v9-compatible JEV requests."""
 import copy
 import json
+import fcntl
+import os
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'eval_data'
@@ -13,7 +17,41 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def load_sources(data_dir=DATA, prompts_dir=PROMPTS):
+def download_default_prompts():
+    """Fetch one Hub revision, validate the complete tree, then publish its files."""
+    repo = 'nikos74/BMRS'
+    with urlopen(f'https://huggingface.co/api/datasets/{repo}/revision/main', timeout=30) as response:
+        revision = json.load(response)['sha']
+    base = f'https://huggingface.co/datasets/{repo}/resolve/{revision}/LLM-as-a-Judge'
+    paths = ['general.md', 'logical/a_b.md', 'logical/a_not_a.md',
+             *(f'classes/{key}.md' for key in sorted(DIMENSIONS)),
+             *(f'choice_criteria/{label.lower()}.md' for label in sorted(LABELS))]
+    PROMPTS.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=PROMPTS.parent) as tmp:
+        staged = Path(tmp)
+        for name in paths:
+            with urlopen(f'{base}/{name}', timeout=30) as response:
+                content = response.read()
+            if not content.decode('utf-8').strip():
+                raise ValueError(f'Empty Hugging Face judge prompt: {name}')
+            path = staged / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        prompts = read_prompts(staged)
+        PROMPTS.mkdir(exist_ok=True)
+        directory = os.open(PROMPTS, os.O_RDONLY)
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX)
+            for name in paths:
+                target = PROMPTS / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                (staged / name).replace(target)
+        finally:
+            os.close(directory)
+    return prompts
+
+
+def load_sources(data_dir=DATA, prompts_dir=None):
     """Load once; join evidence without inferring or modifying annotations."""
     data_dir = Path(data_dir)
     registry = read_json(data_dir / 'tasks.json')
@@ -27,6 +65,16 @@ def load_sources(data_dir=DATA, prompts_dir=PROMPTS):
         task['reference'] = references[key]
         task['correct_examples'] = examples[key]['correct_examples']
         task['incorrect_examples'] = examples[key]['incorrect_examples']
+    prompts = download_default_prompts() if prompts_dir is None else read_prompts(prompts_dir)
+    for task in registry['tasks'].values():
+        for value in (prompts['general'], prompts['logical'][task['logical_type']]['prompt'],
+                      prompts['dimension'][task['dimension']]['prompt']):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError('Prompt text must be a nonempty string')
+    return registry, prompts
+
+
+def read_prompts(prompts_dir):
     prompts_dir = Path(prompts_dir)
     prompts = {
         'general': (prompts_dir / 'general.md').read_text(encoding='utf-8'),
@@ -39,12 +87,7 @@ def load_sources(data_dir=DATA, prompts_dir=PROMPTS):
     }
     if set(prompts['criteria']) != LABELS or any(not isinstance(v, str) or not v.strip() for v in prompts['criteria'].values()):
         raise ValueError('Choice criteria must explicitly define all three verdicts')
-    for task in registry['tasks'].values():
-        for value in (prompts['general'], prompts['logical'][task['logical_type']]['prompt'],
-                      prompts['dimension'][task['dimension']]['prompt']):
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError('Prompt text must be a nonempty string')
-    return registry, prompts
+    return prompts
 
 
 def build_candidate(record):
