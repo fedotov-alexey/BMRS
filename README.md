@@ -190,7 +190,7 @@ A saved result contains:
 Run the converter on the final JSON saved by the benchmark. Choose a new output filename.
 
 ```sh
-python -m converter.model_to_evaluation generated-answers.json ungraded-answers.json
+python -m bmrs.converter.model_to_evaluation generated-answers.json ungraded-answers.json
 ```
 
 To combine several runs, pass a directory of final result JSON files as the first argument. The converter reads them in sorted path order. Add `--recursive` to include subdirectories.
@@ -202,7 +202,7 @@ The output groups entries first by task image (for example, `bb_m_01.png`), then
 The judge matches each task image to its reference evidence and examples, then asks for a choice among `CORRECT`, `INCORRECT`, and `UNKNOWN`. Preview a request before running live grading.
 
 ```sh
-python -m judge.run_jev_eval ungraded-answers.json --dry-run
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --dry-run
 ```
 
 The judge reads task metadata from `configs/judge_task_registry.json`. It saves reference answers and correct and incorrect examples from the `nikos74/BMRS` test split in `configs/judge_evidence/`. The 13 Markdown grading prompts go in `configs/judge_prompts/`.
@@ -216,7 +216,7 @@ The judge reads task metadata from `configs/judge_task_registry.json`. It saves 
 Downloads print the URL and attempt number. The judge tries up to three times for a transient connection error. To preview entirely offline, supply both local directories explicitly.
 
 ```sh
-python -m judge.run_jev_eval ungraded-answers.json --dry-run \
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --dry-run \
   --data-dir configs/judge_evidence --prompts-dir configs/judge_prompts
 ```
 
@@ -225,11 +225,11 @@ For custom tasks, pass `--task-registry PATH` for metadata and `--data-dir PATH`
 With `TYPESAFE_API_KEY` set in your environment, grade the answers and export the results.
 
 ```sh
-python -m judge.run_jev_eval ungraded-answers.json --output judged-answers.json
-python -m judge.export_judge_csv judged-answers.json --output judged-answers.csv
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --output judged-answers.json
+python -m bmrs.judge.export_judge_csv judged-answers.json --output judged-answers.csv
 ```
 
-Each successfully judged entry stores the verdict and class probabilities under `jev_evaluation`. The separate `evaluation` field holds the manual label. See the [judge guide](judge/BMRS%20judge%20readme.md) for request preparation and resume options.
+Each successfully judged entry stores the verdict and class probabilities under `jev_evaluation`. The separate `evaluation` field holds the manual label. See the [judge guide](bmrs/judge/BMRS%20judge%20readme.md) for request preparation and resume options.
 
 
 ## Troubleshooting

@@ -12,9 +12,9 @@ Linux/macOS `fcntl`. No API calls are made by preparation or tests.
 | `run_jev_eval.py` | CLI for offline preparation, dry runs, API execution, checkpoints and resume |
 | `build_jev_request.py` | Loads JSON evidence and Markdown prompts once; assembles the exact v9 Choice payload |
 | `export_judge_csv.py` | Exports saved verdicts to the existing `july/llm_data.csv` column layout |
-| `eval_data/tasks.json` | Task metadata, explicit logical types, dimension, QA notes and verified alternatives; also retains registry-level metadata |
-| `eval_data/reference_answers_126_en.json` | References keyed by task ID |
-| `eval_data/examples_en.json` | Correct/incorrect example lists keyed by task ID |
+| `configs/judge_task_registry.json` | Task metadata, explicit logical types, dimension, QA notes and verified alternatives; also retains registry-level metadata |
+| `configs/judge_evidence/reference_answers_126_en.json` | References keyed by task ID |
+| `configs/judge_evidence/examples_en.json` | Correct/incorrect example lists keyed by task ID |
 | `configs/judge_prompts/general.md` | Original v9 general instructions |
 | `configs/judge_prompts/logical/a_b.md`, `configs/judge_prompts/logical/a_not_a.md` | Original v9 logical-type instructions |
 | `configs/judge_prompts/classes/*.md` | Original v9 dimension instructions |
@@ -53,12 +53,12 @@ strategy are metadata, not evidence sent to JEV. No images are required.
 
 ## Offline preparation
 
-Commands below run from `/mnt/storage/bong_bench/after_review`, which contains `judge_v3/`.
+Commands below run from `/mnt/storage/bong_bench/after_review`, which contains `bmrs/judge/`.
 Change the answer path
 to the dataset you want; no candidate dataset is implicitly selected.
 
 ```bash
-python3 judge_v3/run_jev_eval.py evals_26_10.json --prepare-only judge_v3/prepared/full8540
+python3 -m bmrs.judge.run_jev_eval evals_26_10.json --prepare-only bmrs/judge/prepared/full8540
 ```
 
 This creates a NEW directory containing:
@@ -77,7 +77,7 @@ Request export includes ALL selected answers, even ones already completed or bey
 To validate and print one pending request without writing any files:
 
 ```bash
-python3 judge_v3/run_jev_eval.py evals_26_10.json --dry-run
+python3 -m bmrs.judge.run_jev_eval evals_26_10.json --dry-run
 ```
 
 Compare each exported request body with v2's corresponding request, matching task
@@ -88,18 +88,16 @@ dimension strings are stripped and joined using the exact v2 section formatting;
 Choice criteria are preserved. Matching requests does not guarantee identical
 verdicts from separate remote executions.
 
-By default evidence is read from `judge/eval_data/` and prompts from
-`configs/judge_prompts/`, independently of the working directory. Use `--data-dir` to
-select alternative evidence and `--prompts-dir` to select a different Markdown
-prompt tree. The original four JSON prompt input files have been removed; the
-Choice criteria JSON now lives alongside the Markdown prompts, as in v9.
+The judge reads task metadata from `configs/judge_task_registry.json` and fetches reference answers and both sets of examples from the `nikos74/BMRS` test split, saving them in `configs/judge_evidence/`. To prepare requests entirely offline with local evidence and prompts, pass `--data-dir configs/judge_evidence --prompts-dir configs/judge_prompts`.
+
+By default the judge fetches all 13 Markdown prompts from the BMRS dataset on Hugging Face and saves them in `configs/judge_prompts/`. Request preparation also refreshes the files. A dry run reuses saved evidence and prompts, downloading either set if missing. To reuse the saved prompts offline or supply your own, pass `--prompts-dir PATH`.
 
 ## API execution
 
 With `TYPESAFE_API_KEY` already exported:
 
 ```bash
-python3 judge_v3/run_jev_eval.py evals_26_10.json --output judge_v3/results/full8540_jev.json
+python3 -m bmrs.judge.run_jev_eval evals_26_10.json --output bmrs/judge/results/full8540_jev.json
 ```
 
 Defaults: native `https://api.typesafe.ai`, requested model `jev-1.14.0`, four
@@ -112,7 +110,7 @@ so repeated limited resumes advance. `--overwrite --resume` requests reevaluatio
 of selected results. Task/strategy filters are repeatable:
 
 ```bash
-python3 judge_v3/run_jev_eval.py evals_26_10.json --output judge_v3/results/full8540_jev.json --resume --limit 100
+python3 -m bmrs.judge.run_jev_eval evals_26_10.json --output bmrs/judge/results/full8540_jev.json --resume --limit 100
 ```
 
 Successful results are reused only if verdict and request hash match. Changes to
@@ -137,7 +135,7 @@ confidence, raw API response, request hash, requested model/provider and task ty
 Errors get a separate error status. Manual `evaluation` remains unchanged.
 
 ```bash
-python3 judge_v3/export_judge_csv.py judge_v3/results/full8540_jev.json
+python3 -m bmrs.judge.export_judge_csv bmrs/judge/results/full8540_jev.json
 ```
 
 Columns: unnamed index, `model`, `strategy`, `prompt`, `run`, `task`, `correctness`.
@@ -149,7 +147,7 @@ export rejects an existing destination. It does not aggregate or calculate accur
 ## Verification
 
 ```bash
-python3 -m unittest discover -s judge_v3/tests -v
+python3 -m unittest discover -s bmrs/judge/tests -v
 ```
 
 When the sibling `bongard-sripts/new_judge` v2 checkout is available (or its path is

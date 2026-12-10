@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 from pathlib import Path
 
-CONFIGS = Path(__file__).resolve().parents[1] / 'configs'
+CONFIGS = Path(__file__).resolve().parents[2] / 'configs'
 DATA = CONFIGS / 'judge_evidence'
 PROMPTS = CONFIGS / 'judge_prompts'
 TASK_REGISTRY = CONFIGS / 'judge_task_registry.json'

@@ -1,15 +1,17 @@
 """Offline contract, execution, resume and export tests. Never call the API."""
 import copy
+from io import BytesIO
 import importlib.util
 import json
 import os
+import ssl
 import shutil
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -20,7 +22,7 @@ import export_judge_csv as exporter
 
 class JudgeTests(unittest.TestCase):
     def setUp(self):
-        self.registry, self.prompts = builder.load_sources()
+        self.registry, self.prompts = builder.load_sources(builder.DATA, prompts_dir=builder.PROMPTS)
         self.source = {'bb_m_01.png': {
             'one': {'left_answer': 'smooth coast', 'right_answer': 'jagged coast',
                     'evaluation': 'y', 'modelname': 'custom_model', 'strategy': 'direct'},
@@ -28,9 +30,9 @@ class JudgeTests(unittest.TestCase):
                     'evaluation': None, 'modelname': 'custom_model', 'strategy': 'direct'}}}
 
     def test_v2_all_task_requests(self):
-        parent = Path(os.environ.get('JUDGE_V2_ROOT', ROOT.parent / 'bongard-sripts/new_judge'))
+        parent = Path(os.environ.get('JUDGE_V2_ROOT', ROOT.parents[1] / 'bongard-sripts/new_judge'))
         if not (parent / 'build_jev_request.py').exists():
-            parent = ROOT.parent
+            parent = ROOT.parents[1]
         if not (parent / 'build_jev_request.py').exists():
             self.skipTest('v2 checkout not available; set JUDGE_V2_ROOT')
         spec = importlib.util.spec_from_file_location('v2_builder', parent / 'build_jev_request.py')
@@ -51,7 +53,7 @@ class JudgeTests(unittest.TestCase):
             tmp = Path(tmp)
             inp, out = tmp / 'answers.json', tmp / 'result.json'
             inp.write_text(json.dumps(self.source))
-            command = [str(inp), '--output', str(out)]
+            command = [str(inp), '--output', str(out), '--data-dir', str(builder.DATA), '--prompts-dir', str(builder.PROMPTS)]
             with patch.object(runner, 'call_jev', side_effect=AssertionError('Offline called API')):
                 self.assertEqual(runner.main(command + ['--prepare-only', str(tmp / 'prepared')]), 0)
             self.assertFalse(out.exists())
@@ -90,13 +92,65 @@ class JudgeTests(unittest.TestCase):
         prompts['general'] += '\nAdditional rule.'
         self.assertEqual(len(runner.prepare_jobs(self.source, previous, args, self.registry, prompts)[1]), 2)
 
+    def test_hub_tls_eof(self):
+        eof = URLError(ssl.SSLEOFError('EOF occurred in violation of protocol'))
+        with patch.object(builder.time, 'sleep'), patch.object(
+            builder, 'urlopen', side_effect=[eof, BytesIO(b'ok')]
+        ) as fetch:
+            self.assertEqual(builder.fetch_hub_file('https://example.invalid'), b'ok')
+            self.assertEqual(fetch.call_count, 2)
+        with patch.object(builder.time, 'sleep'), patch.object(builder, 'urlopen', side_effect=eof) as fetch:
+            with self.assertRaisesRegex(OSError, 'after 3 attempts.*--data-dir'):
+                builder.fetch_hub_file('https://example.invalid')
+            self.assertEqual(fetch.call_count, 3)
+
+    def test_published_evidence(self):
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(builder, 'DATA', Path(temp)))
+
+        def page(index, task):
+            row = {'task_id': task, 'reference_answer': 'left | right',
+                   'correct_examples': ['a | b'], 'incorrect_examples': ['c | d']}
+            return BytesIO(json.dumps({'num_rows_total': 2, 'partial': False, 'rows': [
+                {'row_idx': index, 'row': row, 'truncated_cells': []}]}).encode())
+
+        with patch.object(builder, 'urlopen', side_effect=[page(0, 'a'), page(1, 'b')]) as fetch:
+            refs, examples = builder.download_evidence(['a.png', 'b.png'])
+        self.assertEqual(builder.read_json(Path(temp) / 'examples_en.json'), examples)
+        self.assertEqual(builder.read_json(Path(temp) / 'reference_answers_126_en.json'), refs)
+        self.assertIn('offset=1', fetch.call_args.args[0])
+        self.assertEqual(refs['a.png'], {'left_answer': 'left', 'right_answer': 'right'})
+        self.assertEqual(examples['b.png']['incorrect_examples'], [{'left_answer': 'c', 'right_answer': 'd'}])
+        with patch.object(builder, 'urlopen', side_effect=[page(0, 'a'), page(1, 'b')]):
+            with self.assertRaisesRegex(ValueError, 'missing.png'):
+                builder.download_evidence(['missing.png'])
+
+    def test_default_fetch_and_local_reuse(self):
+        fixture = builder.PROMPTS
+
+        def download(url, timeout):
+            if url.endswith('/revision/main'):
+                return BytesIO(b'{"sha": "test-revision"}')
+            prefix = 'https://huggingface.co/datasets/nikos74/BMRS/resolve/test-revision/LLM-as-a-Judge/'
+            self.assertTrue(url.startswith(prefix))
+            return BytesIO((fixture / url.removeprefix(prefix)).read_bytes())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = Path(tmp) / 'judge_prompts'
+            with patch.object(builder, 'PROMPTS', saved), patch.object(builder, 'urlopen', side_effect=download):
+                args = runner.parse_args(['unused.json', '--data-dir', str(builder.DATA)])
+                _, prompts = builder.load_sources(args.data_dir, args.prompts_dir)
+            self.assertEqual(prompts, self.prompts)
+            with patch.object(builder, 'urlopen', side_effect=AssertionError('unexpected download')):
+                self.assertEqual(builder.load_sources(builder.DATA, prompts_dir=saved)[1], prompts)
+
     def test_markdown_directory_override(self):
         with tempfile.TemporaryDirectory() as tmp:
             custom = Path(tmp) / 'prompts'
             shutil.copytree(builder.PROMPTS, custom)
             path = custom / 'general.md'
             path.write_text(path.read_text() + '\nA custom rule.\n')
-            args = runner.parse_args(['unused.json', '--prompts-dir', str(custom)])
+            args = runner.parse_args(['unused.json', '--data-dir', str(builder.DATA), '--prompts-dir', str(custom)])
             registry, prompts = builder.load_sources(args.data_dir, args.prompts_dir)
             request = builder.build_request('bb_m_01.png', 'LEFT: A; RIGHT: B', registry, prompts)
             self.assertIn('A custom rule.', request['questions']['verdict']['instructions'])
@@ -130,7 +184,7 @@ class JudgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             inp, out = Path(tmp)/'input.json', Path(tmp)/'output.json'
             inp.write_text(json.dumps(self.source))
-            command = [str(inp), '--output', str(out)]
+            command = [str(inp), '--output', str(out), '--data-dir', str(builder.DATA), '--prompts-dir', str(builder.PROMPTS)]
             with patch.dict('os.environ', {'TYPESAFE_API_KEY': 'placeholder'}):
                 with patch.object(runner, 'call_jev', side_effect=RuntimeError('failure')) as api:
                     self.assertEqual(runner.main(command), 1)
