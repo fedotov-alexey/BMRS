@@ -1,1 +1,0 @@
-Under the ordered GENERAL checks, no positive override or sufficient distinction applies, and the answer has a structural failure or demonstrably invalid rule.
