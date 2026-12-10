@@ -26,7 +26,7 @@ from pathlib import Path
 from tqdm import tqdm
 from typing import List, Dict
 
-from bmrs.answers_collection.results import StrategyResult, AnswerItem
+from bmrs.generating_answers.results import StrategyResult, AnswerItem
 
 log = getLogger(__name__)
 

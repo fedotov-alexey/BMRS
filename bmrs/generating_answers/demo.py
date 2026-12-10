@@ -1,8 +1,8 @@
 from typing import List
 from pathlib import Path
 
-from bmrs.answers_collection.benchmark import BenchmarkConfig, BenchmarkResult, BMRS
-from bmrs.answers_collection.strategies import StrategyName
+from bmrs.generating_answers.benchmark import BenchmarkConfig, BenchmarkResult, BMRS
+from bmrs.generating_answers.strategies import StrategyName
 from bmrs.definitions import CONFIG_DIR, RESULTS_DIR
 
 

@@ -25,9 +25,9 @@ from pathlib import Path
 from typing import List, Dict, Optional, Iterable, Union
 from typeguard import check_type, TypeCheckError
 
-from bmrs.answers_collection.results import BenchmarkResult, StrategyResult
-from bmrs.answers_collection.config import BenchmarkConfig, StrategySetup
-from bmrs.answers_collection.strategies import (
+from bmrs.generating_answers.results import BenchmarkResult, StrategyResult
+from bmrs.generating_answers.config import BenchmarkConfig, StrategySetup
+from bmrs.generating_answers.strategies import (
     StrategyName,
     STRATEGIES,
     singleimage_to_multiimage,
