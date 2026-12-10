@@ -16,9 +16,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 if __package__:
-    from .build_jev_request import DATA, PROMPTS, LABELS, read_json, load_sources, build_candidate, build_request
+    from .build_jev_request import DATA, PROMPTS, LABELS, registry_path, read_json, load_sources, build_candidate, build_request
 else:
-    from build_jev_request import DATA, PROMPTS, LABELS, read_json, load_sources, build_candidate, build_request
+    from build_jev_request import DATA, PROMPTS, LABELS, registry_path, read_json, load_sources, build_candidate, build_request
 
 def fingerprint(payload: dict, base_url: str) -> str:
     encoded = json.dumps([base_url.rstrip('/'), payload], sort_keys=True, ensure_ascii=False)
@@ -137,7 +137,8 @@ def prepare_jobs(source, previous, args, registry, prompts):
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('input', type=Path)
-    p.add_argument('--data-dir', type=Path, default=DATA)
+    p.add_argument('--task-registry', type=Path, help='Task metadata JSON (default: configs/judge_task_registry.json, or tasks.json in an explicit --data-dir)')
+    p.add_argument('--data-dir', type=Path, help='Use local references and examples; default downloads Hugging Face evidence to configs/judge_evidence/')
     p.add_argument('--prompts-dir', type=Path, help='Local Markdown prompt tree. By default fetch from Hugging Face and save in configs/judge_prompts/')
     p.add_argument('--output', type=Path)
     p.add_argument('--model', default='jev-1.14.0')
@@ -178,7 +179,9 @@ def write_bundle(directory, source, registry, prompts, requests, hashes, args):
     for name, value in artifacts.items():
         atomic_write_json(directory / name, value)
     manifest = {'model': args.model, 'base_url': args.base_url,
-                'input_path': str(args.input.resolve()), 'data_dir': str(args.data_dir.resolve()),
+                'input_path': str(args.input.resolve()), 'data_dir': str((args.data_dir or DATA).resolve()),
+                'task_registry': str(registry_path(args.data_dir, args.task_registry).resolve()),
+                'evidence_source': 'nikos74/BMRS:test' if args.data_dir is None else 'local',
                 'prompts_dir': str((args.prompts_dir or PROMPTS).resolve()),
                 'filters': {'task': args.task, 'strategy': args.strategy},
                 'scope': 'All selected answers, including completed and outside --limit',
@@ -193,7 +196,9 @@ def execute(args):
     previous = read_json(args.output) if args.resume and args.output.exists() else source
     if not isinstance(source, dict) or not isinstance(previous, dict):
         raise ValueError('Input and resume files must be JSON objects')
-    registry, prompts = load_sources(args.data_dir, args.prompts_dir)
+    if args.dry_run:
+        print('Preparing preview using saved evidence and prompts when available.', file=sys.stderr, flush=True)
+    registry, prompts = load_sources(args.data_dir, args.prompts_dir, args.task_registry, prefer_saved=args.dry_run)
     results, jobs, requests, hashes = prepare_jobs(source, previous, args, registry, prompts)
     print(f'Pending API calls: {len(jobs)}; output: {args.output}', file=sys.stderr)
     if args.prepare_only:

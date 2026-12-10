@@ -1,0 +1,1112 @@
+{
+  "schema_version": "1.0",
+  "logical_type_policy": "Strict literal A/NOT A only; other references are A/B.",
+  "notes": [
+  ],
+  "tasks": {
+    "bb_m_01.png": {
+      "task_id": "bb_m_01.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_02.png": {
+      "task_id": "bb_m_02.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_03.png": {
+      "task_id": "bb_m_03.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_04.png": {
+      "task_id": "bb_m_04.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_08.png": {
+      "task_id": "bb_m_08.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_09.png": {
+      "task_id": "bb_m_09.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_10.png": {
+      "task_id": "bb_m_10.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_100.png": {
+      "task_id": "bb_m_100.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_101.png": {
+      "task_id": "bb_m_101.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_102.png": {
+      "task_id": "bb_m_102.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_103.png": {
+      "task_id": "bb_m_103.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_104.png": {
+      "task_id": "bb_m_104.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_105.png": {
+      "task_id": "bb_m_105.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_106.png": {
+      "task_id": "bb_m_106.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_107.png": {
+      "task_id": "bb_m_107.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_108.png": {
+      "task_id": "bb_m_108.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_109.png": {
+      "task_id": "bb_m_109.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_11.png": {
+      "task_id": "bb_m_11.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_110.png": {
+      "task_id": "bb_m_110.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_111.png": {
+      "task_id": "bb_m_111.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_112.png": {
+      "task_id": "bb_m_112.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_113.png": {
+      "task_id": "bb_m_113.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_114.png": {
+      "task_id": "bb_m_114.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_115.png": {
+      "task_id": "bb_m_115.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_116.png": {
+      "task_id": "bb_m_116.png",
+      "logical_type": "A_B",
+      "dimension": "size",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_117.png": {
+      "task_id": "bb_m_117.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_118.png": {
+      "task_id": "bb_m_118.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_12.png": {
+      "task_id": "bb_m_12.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_120.png": {
+      "task_id": "bb_m_120.png",
+      "logical_type": "A_B",
+      "dimension": "same",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_121.png": {
+      "task_id": "bb_m_121.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_122.png": {
+      "task_id": "bb_m_122.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_124.png": {
+      "task_id": "bb_m_124.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_125.png": {
+      "task_id": "bb_m_125.png",
+      "logical_type": "A_B",
+      "dimension": "same",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_126.png": {
+      "task_id": "bb_m_126.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_13.png": {
+      "task_id": "bb_m_13.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_14.png": {
+      "task_id": "bb_m_14.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_15.png": {
+      "task_id": "bb_m_15.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_18.png": {
+      "task_id": "bb_m_18.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_19.png": {
+      "task_id": "bb_m_19.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_20.png": {
+      "task_id": "bb_m_20.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_22.png": {
+      "task_id": "bb_m_22.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_23.png": {
+      "task_id": "bb_m_23.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_24.png": {
+      "task_id": "bb_m_24.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_27.png": {
+      "task_id": "bb_m_27.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": [
+        "Winter/summer is labeled correct for a snow/no-snow reference; visual verification recommended."
+      ]
+    },
+    "bb_m_28.png": {
+      "task_id": "bb_m_28.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_29.png": {
+      "task_id": "bb_m_29.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_30.png": {
+      "task_id": "bb_m_30.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_32.png": {
+      "task_id": "bb_m_32.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_33.png": {
+      "task_id": "bb_m_33.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_36.png": {
+      "task_id": "bb_m_36.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_37.png": {
+      "task_id": "bb_m_37.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_38.png": {
+      "task_id": "bb_m_38.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_41.png": {
+      "task_id": "bb_m_41.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_45.png": {
+      "task_id": "bb_m_45.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_46.png": {
+      "task_id": "bb_m_46.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_49.png": {
+      "task_id": "bb_m_49.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_51.png": {
+      "task_id": "bb_m_51.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_53.png": {
+      "task_id": "bb_m_53.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_54.png": {
+      "task_id": "bb_m_54.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_56.png": {
+      "task_id": "bb_m_56.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_57.png": {
+      "task_id": "bb_m_57.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_58.png": {
+      "task_id": "bb_m_58.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_59.png": {
+      "task_id": "bb_m_59.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_60.png": {
+      "task_id": "bb_m_60.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_61.png": {
+      "task_id": "bb_m_61.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_62.png": {
+      "task_id": "bb_m_62.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_63.png": {
+      "task_id": "bb_m_63.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_65.png": {
+      "task_id": "bb_m_65.png",
+      "logical_type": "A_B",
+      "dimension": "same",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_66.png": {
+      "task_id": "bb_m_66.png",
+      "logical_type": "A_B",
+      "dimension": "same",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_67.png": {
+      "task_id": "bb_m_67.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_68.png": {
+      "task_id": "bb_m_68.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_69.png": {
+      "task_id": "bb_m_69.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_70.png": {
+      "task_id": "bb_m_70.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_71.png": {
+      "task_id": "bb_m_71.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_73.png": {
+      "task_id": "bb_m_73.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_74.png": {
+      "task_id": "bb_m_74.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_75.png": {
+      "task_id": "bb_m_75.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_76.png": {
+      "task_id": "bb_m_76.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_79.png": {
+      "task_id": "bb_m_79.png",
+      "logical_type": "A_B",
+      "dimension": "shape",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_80.png": {
+      "task_id": "bb_m_80.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_83.png": {
+      "task_id": "bb_m_83.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_87.png": {
+      "task_id": "bb_m_87.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_89.png": {
+      "task_id": "bb_m_89.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "shape",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_91.png": {
+      "task_id": "bb_m_91.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "shape",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_92.png": {
+      "task_id": "bb_m_92.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_94.png": {
+      "task_id": "bb_m_94.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_95.png": {
+      "task_id": "bb_m_95.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_96.png": {
+      "task_id": "bb_m_96.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_97.png": {
+      "task_id": "bb_m_97.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_m_98.png": {
+      "task_id": "bb_m_98.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_r_38.png": {
+      "task_id": "bb_r_38.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_r_48.png": {
+      "task_id": "bb_r_48.png",
+      "logical_type": "A_B",
+      "dimension": "size",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_r_99.png": {
+      "task_id": "bb_r_99.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_05.png": {
+      "task_id": "bb_s_05.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_08.png": {
+      "task_id": "bb_s_08.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_11.png": {
+      "task_id": "bb_s_11.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_12.png": {
+      "task_id": "bb_s_12.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_14.png": {
+      "task_id": "bb_s_14.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_15.png": {
+      "task_id": "bb_s_15.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_17.png": {
+      "task_id": "bb_s_17.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_18.png": {
+      "task_id": "bb_s_18.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_19.png": {
+      "task_id": "bb_s_19.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_20.png": {
+      "task_id": "bb_s_20.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 3,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_22.png": {
+      "task_id": "bb_s_22.png",
+      "logical_type": "A_B",
+      "dimension": "size",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": [
+        "Trees/bushes is labeled correct for a large/small trees reference; visual verification recommended."
+      ]
+    },
+    "bb_s_23.png": {
+      "task_id": "bb_s_23.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_25.png": {
+      "task_id": "bb_s_25.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_28.png": {
+      "task_id": "bb_s_28.png",
+      "logical_type": "A_B",
+      "dimension": "size",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_29.png": {
+      "task_id": "bb_s_29.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_30.png": {
+      "task_id": "bb_s_30.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_34.png": {
+      "task_id": "bb_s_34.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_35.png": {
+      "task_id": "bb_s_35.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_39.png": {
+      "task_id": "bb_s_39.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_41.png": {
+      "task_id": "bb_s_41.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_42.png": {
+      "task_id": "bb_s_42.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_43.png": {
+      "task_id": "bb_s_43.png",
+      "logical_type": "A_B",
+      "dimension": "semantic",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_44.png": {
+      "task_id": "bb_s_44.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_49.png": {
+      "task_id": "bb_s_49.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_53.png": {
+      "task_id": "bb_s_53.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_55.png": {
+      "task_id": "bb_s_55.png",
+      "logical_type": "A_NOT_A",
+      "dimension": "presence",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": [
+        "A labeled correct example contains an abstention ('I don't know')."
+      ]
+    },
+    "bb_s_57.png": {
+      "task_id": "bb_s_57.png",
+      "logical_type": "A_B",
+      "dimension": "spatial",
+      "complexity": 2,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_58.png": {
+      "task_id": "bb_s_58.png",
+      "logical_type": "A_B",
+      "dimension": "number",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    },
+    "bb_s_59.png": {
+      "task_id": "bb_s_59.png",
+      "logical_type": "A_B",
+      "dimension": "size",
+      "complexity": 1,
+      "metadata_source": "tasks.json",
+      "verified_alternatives": [],
+      "qa_notes": []
+    }
+  }
+}
