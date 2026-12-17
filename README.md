@@ -199,8 +199,9 @@ The output groups entries first by task image (for example, `bb_m_01.png`), then
 
 ## Judging answers
 
+By default, the judge is configured to use jev-1.14.0 with choise mode (https://typesafe.ai/)
+API key should be configured in console as TYPESAFE_API_KEY
 The judge matches each task image to its reference evidence and examples, then asks for a choice among `CORRECT`, `INCORRECT`, and `UNKNOWN`. Preview a request before running live grading.
-
 ```sh
 python -m bmrs.judge.run_jev_eval ungraded-answers.json --dry-run
 ```
@@ -229,8 +230,29 @@ python -m bmrs.judge.run_jev_eval ungraded-answers.json --output judged-answers.
 python -m bmrs.judge.export_judge_csv judged-answers.json --output judged-answers.csv
 ```
 
-Each successfully judged entry stores the verdict and class probabilities under `jev_evaluation`. The separate `evaluation` field holds the manual label. See the [judge guide](bmrs/judge/BMRS%20judge%20readme.md) for request preparation and resume options.
+Each successfully judged entry stores the verdict and class probabilities under `jev_evaluation`. The separate `evaluation` field holds the manual label.
 
+### Resuming and limiting grading
+
+To grade in batches, start with a new output file. This command processes up to 100 pending answers.
+
+```sh
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --output batch-results.json --limit 100
+```
+
+Repeat the following command for each subsequent batch. The judge reuses successful judgments with matching request hashes and retries failed requests.
+
+```sh
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --output batch-results.json --resume --limit 100
+```
+
+To finish all pending answers or continue an interrupted run, use the same input and output paths with `--resume`.
+
+```sh
+python -m bmrs.judge.run_jev_eval ungraded-answers.json --output batch-results.json --resume
+```
+
+Add `--overwrite` to a resume command to grade selected answers again, including previously successful ones.
 
 ## Troubleshooting
 
